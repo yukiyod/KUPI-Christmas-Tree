@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1">
+
+  <title>KUPI Christmas Tree</title>
+
+  <link rel="stylesheet" href="css/tree.css">
+
+</head>
+
+<body>
+
+  <main id="stage">
+
+    <div class="heading">
+
+      <h1>Merry Christmas</h1>
+
+      <p>みんなで ひかりを ともそう</p>
+
+    </div>
+
+
+    <svg id="tree"
+      viewBox="0 0 800 850"
+      xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+
+        <linearGradient id="treeGradient"
+          x1="0" y1="0" x2="1" y2="1">
+
+          <stop offset="0%" stop-color="#438567"/>
+
+          <stop offset="100%" stop-color="#123c30"/>
+
+        </linearGradient>
+
+        <radialGradient id="starGradient">
+
+          <stop offset="0%" stop-color="#ffffff"/>
+
+          <stop offset="100%" stop-color="#ffd477"/>
+
+        </radialGradient>
+
+      </defs>
+
+
+      <!-- 雪の積もった地面 -->
+
+      <ellipse cx="400" cy="795"
+        rx="290" ry="35"
+        fill="#dbe9f0"
+        opacity="0.15"/>
+
+
+      <!-- 幹 -->
+
+      <rect x="370" y="690"
+        width="60" height="100"
+        rx="5" fill="#795b46"/>
+
+
+      <!-- ツリーの葉 -->
+
+      <g fill="url(#treeGradient)">
+
+        <path d="M400 320 L110 735
+                 Q400 795 690 735 Z"/>
+
+        <path d="M400 230 L155 610
+                 Q400 660 645 610 Z"/>
+
+        <path d="M400 145 L205 475
+                 Q400 520 595 475 Z"/>
+
+        <path d="M400 75 L255 340
+                 Q400 385 545 340 Z"/>
+
+      </g>
+
+
+      <!-- 装飾はJSで追加 -->
+
+      <g id="ornaments"></g>
+
+
+      <!-- 頂上の星 -->
+
+      <polygon id="topStar"
+
+        points="400,12
+                415,49
+                455,52
+                424,78
+                433,117
+                400,96
+                367,117
+                376,78
+                345,52
+                385,49"
+
+        fill="url(#starGradient)"/>
+
+    </svg>
+
+
+    <div id="snow"></div>
+
+
+    <div id="controls">
+
+      <span id="connectionStatus">
+        せつぞくしています…
+      </span>
+
+      <button id="resetTree">
+        リセット
+      </button>
+
+      <button id="lightAll">
+        全点灯
+      </button>
+
+      <button id="fullscreen">
+        全画面
+      </button>
+
+    </div>
+
+  </main>
+
+  <script type="module" src="js/tree.js"></script>
+
+</body>
+
+</html>
