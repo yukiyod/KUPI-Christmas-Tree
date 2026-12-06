@@ -1,9 +1,28 @@
-/* KUPI Christmas Tree
+/* ========================================
+   KUPI Christmas Tree
    2026-12-06
-*/
+   Ver.02
+
+   和音ガイド・歌詞表示付き
+======================================== */
+
+:root {
+
+  --color-T: #bdd3e5;
+  --color-S: #c2d8c5;
+  --color-D: #e4c9b3;
+
+  --text-dark: #394750;
+  --text-light: #e1e8ec;
+
+}
 
 * {
   box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 html,
@@ -15,63 +34,77 @@ body {
 }
 
 body {
+
   font-family:
     "Hiragino Sans",
     "Yu Gothic",
     sans-serif;
 
-  color: #f3f4ef;
+  color: var(--text-light);
 
   background:
     radial-gradient(
-      ellipse at 50% 65%,
+      ellipse at 45% 65%,
       #193a46 0%,
       #0d202f 55%,
       #07131e 100%
     );
+
 }
+
+
+/* ========================================
+   全体のレイアウト
+======================================== */
 
 #stage {
 
   position: relative;
 
   width: 100%;
+  height: 100vh;
   height: 100dvh;
 
-  display: flex;
-  flex-direction: column;
+  display: grid;
 
-  align-items: center;
+  grid-template-rows:
+    auto
+    minmax(0, 1fr)
+    auto
+    auto;
 
   overflow: hidden;
 
+  padding: 12px 20px 8px;
+
 }
 
 
-/* タイトル */
+/* ========================================
+   タイトル
+======================================== */
 
 .heading {
 
-  position: absolute;
-
-  top: 3%;
-  left: 4%;
+  text-align: center;
 
   z-index: 5;
 
+  padding: 2px 0 4px;
+
 }
 
-h1 {
+.heading h1 {
 
   margin: 0;
 
   font-family: Georgia, serif;
 
-  font-size: clamp(24px, 4vw, 54px);
+  font-size: clamp(24px, 3.5vw, 54px);
 
   font-weight: normal;
 
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 
   color: #f8e7ba;
 
@@ -79,9 +112,9 @@ h1 {
 
 .heading p {
 
-  margin-top: 12px;
+  margin: 6px 0 0;
 
-  font-size: clamp(12px, 1.7vw, 22px);
+  font-size: clamp(12px, 1.4vw, 20px);
 
   letter-spacing: 0.12em;
 
@@ -90,23 +123,62 @@ h1 {
 }
 
 
-/* クリスマスツリー */
+/* ========================================
+   ツリーと和音ガイド
+======================================== */
+
+#performance {
+
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(0, 0.85fr);
+
+  align-items: center;
+
+  min-height: 0;
+
+  width: 100%;
+
+  max-width: 1600px;
+
+  margin: 0 auto;
+
+  z-index: 2;
+
+}
+
+
+/* ========================================
+   クリスマスツリー
+======================================== */
+
+#treeArea {
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+}
 
 #tree {
 
-  position: absolute;
+  display: block;
 
-  top: 3%;
-
-  width: 90%;
-
-  height: 91%;
-
-  max-width: 850px;
+  width: 100%;
+  height: 100%;
 
   overflow: visible;
-
-  z-index: 2;
 
 }
 
@@ -118,9 +190,7 @@ h1 {
   opacity: 0.12;
 
   transition:
-
     opacity 0.65s ease,
-
     filter 0.65s ease;
 
 }
@@ -153,9 +223,7 @@ h1 {
   opacity: 0.18;
 
   transition:
-
     opacity 1.5s ease,
-
     filter 1.5s ease;
 
 }
@@ -165,15 +233,367 @@ h1 {
   opacity: 1;
 
   filter:
-
     drop-shadow(0 0 10px #fff0a0)
-
     drop-shadow(0 0 25px #ffd477);
 
 }
 
 
-/* 雪 */
+/* ========================================
+   和音ガイド
+======================================== */
+
+#chordGuide {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  min-height: 0;
+
+  gap: clamp(8px, 1.8vh, 20px);
+
+  padding: 12px 5%;
+
+}
+
+#currentLabel {
+
+  font-size: clamp(16px, 2.2vw, 32px);
+
+  font-weight: 600;
+
+  letter-spacing: 0.08em;
+
+  color: #e1e8ec;
+
+  text-align: center;
+
+}
+
+
+/* 現在の和音 */
+
+.chord-card {
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 90%;
+
+  max-width: 420px;
+
+  height: clamp(100px, 28vh, 300px);
+
+  border-radius: 24px;
+
+  font-family: Arial, sans-serif;
+
+  font-size: clamp(80px, 15vh, 230px);
+
+  font-weight: bold;
+
+  line-height: 1;
+
+  color: var(--text-dark);
+
+  border: 3px solid rgba(
+    255, 255, 255, 0.35
+  );
+
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.3s ease;
+
+}
+
+.chord-card.waiting {
+
+  background: #d5dce1;
+
+  color: #647782;
+
+}
+
+.chord-card.chord-T {
+  background: var(--color-T);
+}
+
+.chord-card.chord-S {
+  background: var(--color-S);
+}
+
+.chord-card.chord-D {
+  background: var(--color-D);
+}
+
+
+/* 同じ和音を再度押す場合にも
+   一度だけ柔らかく光る */
+
+.chord-card.cue {
+
+  animation: chordCue 0.65s ease-out;
+
+}
+
+@keyframes chordCue {
+
+  0% {
+
+    box-shadow:
+      0 0 0 rgba(255,255,255,0);
+
+  }
+
+  30% {
+
+    box-shadow:
+      0 0 30px rgba(255,255,255,0.55);
+
+  }
+
+  100% {
+
+    box-shadow:
+      0 0 0 rgba(255,255,255,0);
+
+  }
+
+}
+
+
+/* ========================================
+   次の和音
+======================================== */
+
+#nextGuide {
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+
+}
+
+#nextLabel {
+
+  color: #c3d4dc;
+
+  font-size: clamp(15px, 1.8vw, 26px);
+
+}
+
+.next-chord-card {
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 65px;
+
+  width: clamp(70px, 8vw, 120px);
+
+  height: clamp(48px, 8vh, 85px);
+
+  border-radius: 12px;
+
+  font-family: Arial, sans-serif;
+
+  font-size: clamp(30px, 5vh, 65px);
+
+  font-weight: bold;
+
+  line-height: 1;
+
+  color: var(--text-dark);
+
+}
+
+.next-chord-card.chord-T {
+  background: var(--color-T);
+}
+
+.next-chord-card.chord-S {
+  background: var(--color-S);
+}
+
+.next-chord-card.chord-D {
+  background: var(--color-D);
+}
+
+.next-chord-card.end {
+
+  width: auto;
+
+  padding: 0 15px;
+
+  background: transparent;
+
+  color: #f8e7ba;
+
+  font-size: clamp(15px, 2vw, 26px);
+
+  font-family: inherit;
+
+  font-weight: normal;
+
+}
+
+
+/* 進行番号 */
+
+#stepCounter {
+
+  font-size: clamp(12px, 1.3vw, 18px);
+
+  color: #93acbb;
+
+  letter-spacing: 0.1em;
+
+}
+
+
+/* ========================================
+   歌詞表示
+======================================== */
+
+#lyricArea {
+
+  position: relative;
+
+  width: 100%;
+
+  text-align: center;
+
+  padding: 10px 0 12px;
+
+  border-top:
+    1px solid rgba(200, 220, 235, 0.16);
+
+  z-index: 5;
+
+}
+
+
+/* 現在のフレーズ */
+
+#currentLyric {
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: nowrap;
+
+  font-size:
+    clamp(26px, 4.5vw, 72px);
+
+  font-weight: bold;
+
+  line-height: 1.5;
+
+  letter-spacing: 0.02em;
+
+  min-height: 1.5em;
+
+  color: #e1e8ec;
+
+}
+
+
+/* 各発音位置の歌詞 */
+
+.lyric-part {
+
+  display: inline-block;
+
+  padding: 0.04em 0.07em;
+
+  border-radius: 0.13em;
+
+  white-space: nowrap;
+
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+
+}
+
+
+/* 単語のまとまりを示す空白 */
+
+.lyric-space {
+
+  display: inline-block;
+
+  width: 0.28em;
+
+  flex-shrink: 0;
+
+}
+
+
+/* 現在の歌詞を和音色で強調 */
+
+.lyric-part.highlight-T {
+
+  background: var(--color-T);
+
+  color: var(--text-dark);
+
+}
+
+.lyric-part.highlight-S {
+
+  background: var(--color-S);
+
+  color: var(--text-dark);
+
+}
+
+.lyric-part.highlight-D {
+
+  background: var(--color-D);
+
+  color: var(--text-dark);
+
+}
+
+
+/* 次のフレーズ */
+
+#nextLyric {
+
+  min-height: 1.5em;
+
+  margin-top: 8px;
+
+  color: #9eb3bf;
+
+  font-size: clamp(16px, 2.3vw, 34px);
+
+  font-weight: normal;
+
+  letter-spacing: 0.04em;
+
+}
+
+
+/* ========================================
+   雪
+======================================== */
 
 #snow {
 
@@ -185,7 +605,7 @@ h1 {
 
   pointer-events: none;
 
-  z-index: 3;
+  z-index: 1;
 
 }
 
@@ -210,37 +630,47 @@ h1 {
 @keyframes snowfall {
 
   from {
-
     transform: translateY(-10vh);
-
   }
 
   to {
-
     transform: translateY(110vh);
-
   }
 
 }
 
 
-/* 教員用コントロール */
+/* ========================================
+   操作パネル
+======================================== */
 
 #controls {
 
-  position: absolute;
-
-  bottom: 15px;
-
-  right: 20px;
+  position: relative;
 
   display: flex;
 
   align-items: center;
 
+  justify-content: space-between;
+
   gap: 10px;
 
+  min-height: 38px;
+
   z-index: 10;
+
+}
+
+.control-buttons {
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  flex-wrap: wrap;
+
+  gap: 6px;
 
 }
 
@@ -248,17 +678,19 @@ h1 {
 
   border: 1px solid #647883;
 
-  border-radius: 8px;
+  border-radius: 7px;
 
   background: #223b48;
 
   color: #e7eef1;
 
-  padding: 8px 15px;
+  padding: 7px 12px;
 
-  font-size: 13px;
+  font-size: 12px;
 
   cursor: pointer;
+
+  white-space: nowrap;
 
 }
 
@@ -268,74 +700,148 @@ h1 {
 
 }
 
+#controls button:disabled {
+
+  opacity: 0.35;
+
+  cursor: default;
+
+}
+
+#nextStep {
+
+  background: #385b58 !important;
+
+}
+
 #connectionStatus {
 
   color: #b6c9cf;
 
-  font-size: 12px;
+  font-size: 11px;
 
-  margin-right: 12px;
+  white-space: nowrap;
 
 }
 
 
-/* 全画面時は操作部分を控えめに */
+/* ========================================
+   ガイド非表示モード
+======================================== */
+
+#stage.guide-hidden {
+
+  grid-template-rows:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+}
+
+#stage.guide-hidden #performance {
+
+  grid-template-columns: 1fr;
+
+}
+
+#stage.guide-hidden #chordGuide,
+#stage.guide-hidden #lyricArea {
+
+  display: none;
+
+}
+
+#stage.guide-hidden #treeArea {
+
+  height: 100%;
+
+}
+
+
+/* ========================================
+   全画面表示
+======================================== */
+
+#stage:fullscreen {
+
+  background:
+    radial-gradient(
+      ellipse at 45% 65%,
+      #193a46 0%,
+      #0d202f 55%,
+      #07131e 100%
+    );
+
+}
 
 #stage:fullscreen #controls {
 
-  opacity: 0.15;
+  opacity: 0.25;
 
   transition: opacity 0.3s;
 
 }
 
-#stage:fullscreen #controls:hover {
+#stage:fullscreen #controls:hover,
+#stage:fullscreen #controls:focus-within {
 
   opacity: 1;
 
 }
 
 
-/* 小さな画面への対応 */
+/* ========================================
+   小さな画面への対応
+======================================== */
 
 @media (max-width: 700px) {
 
-  .heading {
+  #stage {
 
-    top: 2%;
-
-    left: 0;
-
-    width: 100%;
-
-    text-align: center;
+    padding: 8px;
 
   }
 
-  #tree {
+  #performance {
 
-    top: 12%;
-
-    height: 76%;
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 0.8fr);
 
   }
 
   #controls {
 
-    right: 0;
-
-    width: 100%;
+    flex-direction: column;
 
     justify-content: center;
 
-    flex-wrap: wrap;
+  }
+
+  .control-buttons {
+
+    justify-content: center;
+
+  }
+
+  #currentLyric {
+
+    font-size: clamp(18px, 5vw, 35px);
+
+  }
+
+  .chord-card {
+
+    font-size: clamp(50px, 13vw, 100px);
+
+    height: clamp(70px, 20vh, 150px);
 
   }
 
 }
 
 
-/* 動きの軽減設定への対応 */
+/* 動きの軽減設定 */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -346,9 +852,13 @@ h1 {
   }
 
   .ornament,
-  #topStar {
+  #topStar,
+  .chord-card,
+  .lyric-part {
 
     transition: none;
+
+    animation: none;
 
   }
 
